@@ -1,0 +1,1572 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Guide complet et détaillé pour partager votre projet web Linux avec Serveo sans aucune installation. Tutoriel pas à pas avec checklist interactive.">
+    <meta name="keywords" content="Linux, Apache, Serveo, partage projet web, tunnel SSH, développement web, localhost, MODE 83, port 80">
+    <meta name="author" content="MODE 83 - Centre de formation numérique">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#667eea">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Guide Serveo Linux - Partager votre projet web">
+    <meta property="og:description" content="Guide complet pour partager votre projet web Linux avec Serveo. Tutoriel pas à pas gratuit et sans installation.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Guide Serveo Linux - Partager votre projet web">
+    <meta name="twitter:description" content="Guide complet pour partager votre projet web Linux avec Serveo sans installation.">
+    
+    <link rel="shortcut icon" href="images/favicon.png" type="image/x-icon">
+    
+    <title>Guide Serveo Linux - Partager un projet web</title>
+    
+    <!-- Bootstrap 5.3.0 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+
+        /* ============================================
+           BARRE DE DÉFILEMENT PREMIUM - GOOGLE CHROME
+           ============================================ */
+        
+        /* Largeur de la barre de défilement */
+        ::-webkit-scrollbar {
+            width: 16px;
+            height: 16px;
+        }
+        
+        /* Fond de la barre de défilement avec gradient animé */
+        ::-webkit-scrollbar-track {
+            background: linear-gradient(180deg, 
+                rgba(102, 126, 234, 0.1) 0%, 
+                rgba(118, 75, 162, 0.1) 50%, 
+                rgba(102, 126, 234, 0.1) 100%);
+            border-radius: 10px;
+            margin: 4px;
+            box-shadow: inset 0 0 10px rgba(102, 126, 234, 0.2);
+            animation: trackGlow 3s ease-in-out infinite;
+        }
+        
+        @keyframes trackGlow {
+            0%, 100% {
+                box-shadow: inset 0 0 10px rgba(102, 126, 234, 0.2);
+            }
+            50% {
+                box-shadow: inset 0 0 20px rgba(118, 75, 162, 0.4);
+            }
+        }
+        
+        /* Le curseur de défilement (thumb) - EFFET PREMIUM */
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, 
+                #667eea 0%, 
+                #764ba2 50%, 
+                #667eea 100%);
+            border-radius: 10px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 
+                0 0 20px rgba(102, 126, 234, 0.6),
+                inset 0 0 10px rgba(255, 255, 255, 0.3),
+                0 4px 15px rgba(118, 75, 162, 0.5);
+            position: relative;
+            animation: thumbPulse 2s ease-in-out infinite;
+        }
+        
+        /* Animation pulsation du curseur */
+        @keyframes thumbPulse {
+            0%, 100% {
+                box-shadow: 
+                    0 0 20px rgba(102, 126, 234, 0.6),
+                    inset 0 0 10px rgba(255, 255, 255, 0.3),
+                    0 4px 15px rgba(118, 75, 162, 0.5);
+            }
+            50% {
+                box-shadow: 
+                    0 0 30px rgba(102, 126, 234, 0.9),
+                    inset 0 0 15px rgba(255, 255, 255, 0.5),
+                    0 6px 25px rgba(118, 75, 162, 0.8);
+            }
+        }
+        
+        /* Effet au survol du curseur */
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, 
+                #4a90e2 0%, 
+                #50c878 50%, 
+                #4a90e2 100%);
+            border: 3px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 
+                0 0 40px rgba(74, 144, 226, 1),
+                inset 0 0 20px rgba(255, 255, 255, 0.6),
+                0 8px 35px rgba(80, 200, 120, 0.9);
+            transform: scale(1.05);
+            animation: thumbHoverGlow 1s ease-in-out infinite;
+        }
+        
+        @keyframes thumbHoverGlow {
+            0%, 100% {
+                filter: brightness(1);
+            }
+            50% {
+                filter: brightness(1.3);
+            }
+        }
+        
+        /* Effet au clic sur le curseur */
+        ::-webkit-scrollbar-thumb:active {
+            background: linear-gradient(180deg, 
+                #f39c12 0%, 
+                #e74c3c 50%, 
+                #f39c12 100%);
+            box-shadow: 
+                0 0 50px rgba(243, 156, 18, 1),
+                inset 0 0 25px rgba(255, 255, 255, 0.8),
+                0 10px 45px rgba(231, 76, 60, 1);
+            border: 3px solid rgba(255, 255, 255, 0.8);
+        }
+        
+        /* Coins de la barre de défilement */
+        ::-webkit-scrollbar-corner {
+            background: transparent;
+        }
+        
+        /* Boutons de défilement (flèches) - Style premium */
+        ::-webkit-scrollbar-button {
+            display: block;
+            height: 16px;
+            width: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 8px;
+            box-shadow: 
+                0 0 15px rgba(102, 126, 234, 0.5),
+                inset 0 0 5px rgba(255, 255, 255, 0.3);
+        }
+        
+        /* Flèche haut */
+        ::-webkit-scrollbar-button:vertical:decrement {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            animation: buttonGlow 2s ease-in-out infinite;
+        }
+        
+        /* Flèche bas */
+        ::-webkit-scrollbar-button:vertical:increment {
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+            animation: buttonGlow 2s ease-in-out infinite 1s;
+        }
+        
+        @keyframes buttonGlow {
+            0%, 100% {
+                box-shadow: 
+                    0 0 15px rgba(102, 126, 234, 0.5),
+                    inset 0 0 5px rgba(255, 255, 255, 0.3);
+            }
+            50% {
+                box-shadow: 
+                    0 0 25px rgba(118, 75, 162, 0.8),
+                    inset 0 0 10px rgba(255, 255, 255, 0.5);
+            }
+        }
+        
+        /* Effet hover sur les boutons */
+        ::-webkit-scrollbar-button:hover {
+            background: linear-gradient(135deg, #4a90e2 0%, #50c878 100%);
+            box-shadow: 
+                0 0 30px rgba(74, 144, 226, 0.9),
+                inset 0 0 15px rgba(255, 255, 255, 0.6);
+            transform: scale(1.1);
+        }
+        
+        /* Effet actif sur les boutons */
+        ::-webkit-scrollbar-button:active {
+            background: linear-gradient(135deg, #f39c12 0%, #e74c3c 100%);
+            box-shadow: 
+                0 0 35px rgba(243, 156, 18, 1),
+                inset 0 0 20px rgba(255, 255, 255, 0.8);
+        }
+        
+        /* Animation de défilement - Effet de trainée lumineuse */
+        @keyframes scrollTrail {
+            0% {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+        }
+        
+        /* Style général */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Header premium */
+        .header-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 50px;
+            text-align: center;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(102, 126, 234, 0.1), transparent);
+            animation: shimmer 3s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+        
+        .header-section h1 {
+            color: #667eea;
+            font-weight: 700;
+            font-size: 3rem;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header-section .subtitle {
+            color: #764ba2;
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header-section .description {
+            color: #555;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Badge Linux */
+        .platform-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #FCC624 0%, #F37320 100%);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 1rem;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(243, 115, 32, 0.4);
+        }
+        
+        /* Navigation pills premium */
+        .navigation-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .navigation-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+        
+        .navigation-pills .nav-link {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 12px 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .navigation-pills .nav-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+        }
+        
+        .navigation-pills .nav-link.active {
+            background: linear-gradient(135deg, #4a90e2 0%, #50c878 100%);
+            box-shadow: 0 8px 25px rgba(74, 144, 226, 0.5);
+        }
+        
+        /* Step cards premium */
+        .step-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .step-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+        
+        .step-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #f0f0f0;
+        }
+        
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-right: 20px;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .step-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #333;
+            margin: 0;
+        }
+        
+        .step-content {
+            color: #555;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        /* Code blocks premium */
+        .code-block {
+            background: #2d3748;
+            color: #48bb78;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            overflow-x: auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+        
+        .code-block::before {
+            content: 'Terminal Linux';
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            background: linear-gradient(135deg, #FCC624 0%, #F37320 100%);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .code-block code {
+            color: #48bb78;
+        }
+        
+        /* Alert boxes premium */
+        .alert-premium {
+            border-radius: 20px;
+            padding: 25px;
+            margin: 20px 0;
+            border: none;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .alert-info-premium {
+            background: linear-gradient(135deg, #4299e1 0%, #667eea 100%);
+            color: white;
+        }
+        
+        .alert-warning-premium {
+            background: linear-gradient(135deg, #f6ad55 0%, #f39c12 100%);
+            color: white;
+        }
+        
+        .alert-success-premium {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            color: white;
+        }
+        
+        .alert-danger-premium {
+            background: linear-gradient(135deg, #fc8181 0%, #e74c3c 100%);
+            color: white;
+        }
+        
+        /* Checklist premium */
+        .checklist-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 40px;
+            margin-top: 30px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .checklist-item {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .checklist-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .checklist-item.checked {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            color: white;
+        }
+        
+        .checklist-item input[type="checkbox"] {
+            width: 25px;
+            height: 25px;
+            margin-right: 15px;
+            cursor: pointer;
+        }
+        
+        /* Progress bar premium */
+        .progress-premium {
+            height: 40px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.3);
+            overflow: hidden;
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .progress-bar-premium {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 50%, #48bb78 100%);
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: width 0.5s ease;
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.5);
+        }
+        
+        /* Button premium */
+        .btn-premium {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+        
+        .btn-premium:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5);
+        }
+        
+        /* Footer premium */
+        .footer-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 40px;
+            text-align: center;
+            margin-top: 40px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .footer-section p {
+            color: #667eea;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        /* ============================================
+           BOUTON RETOUR HAUT DE PAGE - STYLE ASCENSEUR
+           ============================================ */
+        
+        #elevatorBtn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 70px;
+            height: 90px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-radius: 20px 20px 10px 10px;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(100px);
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 9999;
+            box-shadow: 
+                0 15px 40px rgba(102, 126, 234, 0.5),
+                inset 0 -5px 15px rgba(0, 0, 0, 0.2),
+                0 0 30px rgba(118, 75, 162, 0.4);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-around;
+            padding: 10px 0;
+            overflow: hidden;
+        }
+        
+        #elevatorBtn.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Icône flèche double vers le haut */
+        #elevatorBtn::before {
+            content: '⬆';
+            font-size: 28px;
+            color: white;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            animation: arrowBounce 1.5s ease-in-out infinite;
+            display: block;
+        }
+        
+        @keyframes arrowBounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+        
+        /* Badge de pourcentage de scroll */
+        #scrollProgress {
+            background: linear-gradient(135deg, #50c878 0%, #45b369 100%);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 700;
+            box-shadow: 
+                0 3px 10px rgba(80, 200, 120, 0.4),
+                inset 0 1px 3px rgba(255, 255, 255, 0.3);
+            margin-top: 5px;
+            min-width: 45px;
+            text-align: center;
+        }
+        
+        /* Animation de cloche (ding) */
+        @keyframes ding {
+            0%, 100% {
+                transform: rotate(0deg);
+            }
+            10%, 30%, 50%, 70%, 90% {
+                transform: rotate(-10deg);
+            }
+            20%, 40%, 60%, 80% {
+                transform: rotate(10deg);
+            }
+        }
+        
+        #elevatorBtn.ding {
+            animation: ding 0.5s ease-in-out;
+        }
+        
+        /* Animation de montée d'ascenseur */
+        @keyframes rising {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+        
+        #elevatorBtn.rising {
+            animation: rising 1s ease-in-out infinite;
+        }
+        
+        /* Effet hover sur le bouton */
+        #elevatorBtn:hover {
+            background: linear-gradient(135deg, #4a90e2 0%, #50c878 100%);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 
+                0 20px 50px rgba(74, 144, 226, 0.7),
+                inset 0 -5px 20px rgba(0, 0, 0, 0.3),
+                0 0 40px rgba(80, 200, 120, 0.6);
+        }
+        
+        /* Effet actif (clic) sur le bouton */
+        #elevatorBtn:active {
+            transform: translateY(-2px) scale(0.98);
+            box-shadow: 
+                0 10px 30px rgba(74, 144, 226, 0.5),
+                inset 0 -3px 15px rgba(0, 0, 0, 0.4);
+        }
+        
+        /* Câbles de l'ascenseur (effet visuel) */
+        #elevatorBtn::after {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 20px;
+            background: linear-gradient(180deg, 
+                transparent 0%, 
+                rgba(255, 255, 255, 0.3) 50%, 
+                rgba(255, 255, 255, 0.6) 100%);
+            box-shadow: 
+                -3px 0 0 rgba(255, 255, 255, 0.3),
+                3px 0 0 rgba(255, 255, 255, 0.3);
+        }
+        
+        /* Animation de pulsation sur le badge de pourcentage */
+        @keyframes badgePulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+        
+        #scrollProgress:hover {
+            animation: badgePulse 0.5s ease-in-out infinite;
+        }
+        
+        /* Responsive pour mobiles */
+        @media (max-width: 768px) {
+            #elevatorBtn {
+                width: 60px;
+                height: 80px;
+                bottom: 20px;
+                right: 20px;
+            }
+            
+            #elevatorBtn::before {
+                font-size: 22px;
+            }
+            
+            #scrollProgress {
+                font-size: 10px;
+                padding: 4px 8px;
+                min-width: 40px;
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-section h1 {
+                font-size: 2rem;
+            }
+            
+            .header-section .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .step-number {
+                width: 50px;
+                height: 50px;
+                font-size: 1.4rem;
+            }
+            
+            .step-title {
+                font-size: 1.4rem;
+            }
+            
+            .navigation-pills {
+                flex-direction: column;
+            }
+        }
+        
+        /* Toast container */
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Bouton retour haut de page - Style Ascenseur -->
+    <div id="elevatorBtn" onclick="scrollToTopSmooth()">
+        <span id="scrollProgress">0%</span>
+    </div>
+
+    <!-- Toast container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <div class="main-container">
+        
+        <!-- Header Section -->
+        <div class="header-section">
+            <h1><i class="bi bi-rocket-takeoff"></i> Guide Serveo pour Linux</h1>
+            <p class="subtitle">Partager un projet web en 5 minutes chrono !</p>
+            <p class="description">
+                <strong>Serveo</strong> permet de partager instantanément un serveur web local avec n'importe qui sur Internet, 
+                <strong>sans installation, sans configuration compliquée, et totalement GRATUIT !</strong>
+            </p>
+            <span class="platform-badge">
+                <i class="bi bi-ubuntu"></i> Linux | Port 80
+            </span>
+        </div>
+
+        <!-- Navigation Section -->
+        <div class="navigation-section">
+            <h3 class="text-center mb-4" style="color: #667eea; font-weight: 700;">
+                <i class="bi bi-list-check"></i> Navigation rapide
+            </h3>
+            <nav class="navigation-pills nav">
+                <a class="nav-link" href="#prerequis">
+                    <i class="bi bi-clipboard-check"></i> Prérequis
+                </a>
+                <a class="nav-link" href="#serveur">
+                    <i class="bi bi-server"></i> Serveur Web
+                </a>
+                <a class="nav-link" href="#terminal">
+                    <i class="bi bi-terminal"></i> Terminal
+                </a>
+                <a class="nav-link" href="#commande">
+                    <i class="bi bi-code-slash"></i> Commande SSH
+                </a>
+                <a class="nav-link" href="#partage">
+                    <i class="bi bi-share"></i> Partage
+                </a>
+            </nav>
+        </div>
+
+        <!-- Step 1: Prérequis -->
+        <div class="step-card" id="prerequis">
+            <div class="step-header">
+                <div class="step-number">1</div>
+                <h2 class="step-title">
+                    <i class="bi bi-clipboard-check"></i> Vérifier les prérequis
+                </h2>
+            </div>
+            <div class="step-content">
+                <h4 style="color: #667eea; font-weight: 600; margin-bottom: 20px;">
+                    <i class="bi bi-check-circle-fill"></i> Ce dont vous avez besoin :
+                </h4>
+                
+                <div class="alert-info-premium alert-premium">
+                    <h5><i class="bi bi-info-circle-fill"></i> Configuration requise</h5>
+                    <ul style="margin: 15px 0 0 20px; line-height: 2;">
+                        <li><strong>Système d'exploitation :</strong> Linux (Ubuntu, Debian, Fedora, etc.)</li>
+                        <li><strong>Serveur web :</strong> Apache, Nginx, ou tout autre serveur sur le port 80</li>
+                        <li><strong>Projet web :</strong> Votre site/application fonctionnelle en local</li>
+                        <li><strong>Terminal :</strong> Accès au terminal Linux (déjà installé)</li>
+                        <li><strong>SSH :</strong> OpenSSH client (généralement préinstallé)</li>
+                        <li><strong>Connexion Internet :</strong> Une connexion stable</li>
+                    </ul>
+                </div>
+
+                <h4 style="color: #667eea; font-weight: 600; margin: 30px 0 20px 0;">
+                    <i class="bi bi-terminal-fill"></i> Vérifier l'installation de SSH
+                </h4>
+                
+                <p style="margin-bottom: 15px;">
+                    Ouvrez votre terminal et tapez cette commande pour vérifier si SSH est installé :
+                </p>
+                
+                <div class="code-block">
+                    <code>ssh -V</code>
+                </div>
+                
+                <div class="alert-success-premium alert-premium">
+                    <h5><i class="bi bi-check-circle-fill"></i> Résultat attendu</h5>
+                    <p style="margin: 10px 0 0 0;">
+                        Si SSH est installé, vous verrez quelque chose comme :<br>
+                        <code style="background: rgba(255,255,255,0.2); padding: 5px 10px; border-radius: 5px; display: inline-block; margin-top: 10px;">
+                            OpenSSH_8.9p1 Ubuntu-3ubuntu0.1, OpenSSL 3.0.2
+                        </code>
+                    </p>
+                </div>
+
+                <div class="alert-warning-premium alert-premium">
+                    <h5><i class="bi bi-exclamation-triangle-fill"></i> Si SSH n'est pas installé</h5>
+                    <p style="margin: 10px 0;">
+                        Installez-le avec cette commande (selon votre distribution) :
+                    </p>
+                    <div class="code-block">
+                        <code># Pour Ubuntu/Debian<br>
+sudo apt-get update<br>
+sudo apt-get install openssh-client<br>
+<br>
+# Pour Fedora/RHEL<br>
+sudo dnf install openssh-clients<br>
+<br>
+# Pour Arch Linux<br>
+sudo pacman -S openssh</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 2: Démarrer le serveur web -->
+        <div class="step-card" id="serveur">
+            <div class="step-header">
+                <div class="step-number">2</div>
+                <h2 class="step-title">
+                    <i class="bi bi-server"></i> Démarrer votre Serveur Web
+                </h2>
+            </div>
+            <div class="step-content">
+                <h4 style="color: #667eea; font-weight: 600; margin-bottom: 20px;">
+                    <i class="bi bi-play-circle-fill"></i> Lancer Apache
+                </h4>
+                
+                <p style="margin-bottom: 15px;">
+                    Si vous utilisez Apache, démarrez-le avec cette commande :
+                </p>
+                
+                <div class="code-block">
+                    <code># Pour Ubuntu/Debian<br>
+sudo systemctl start apache2<br>
+sudo systemctl status apache2<br>
+<br>
+# Pour Fedora/RHEL<br>
+sudo systemctl start httpd<br>
+sudo systemctl status httpd</code>
+                </div>
+
+                <div class="alert-success-premium alert-premium">
+                    <h5><i class="bi bi-check-circle-fill"></i> Vérification</h5>
+                    <p style="margin: 10px 0;">
+                        Ouvrez votre navigateur et allez sur : <strong>http://localhost</strong><br>
+                        Vous devriez voir votre projet web s'afficher !
+                    </p>
+                </div>
+
+                <h4 style="color: #667eea; font-weight: 600; margin: 30px 0 20px 0;">
+                    <i class="bi bi-folder-fill"></i> Emplacement des fichiers web
+                </h4>
+
+                <div class="alert-info-premium alert-premium">
+                    <h5><i class="bi bi-info-circle-fill"></i> Répertoires par défaut</h5>
+                    <p style="margin: 10px 0;">
+                        <strong>Apache sur Ubuntu/Debian :</strong><br>
+                        <code style="background: rgba(255,255,255,0.2); padding: 5px 10px; border-radius: 5px; display: inline-block; margin: 10px 0;">
+                            /var/www/html/
+                        </code>
+                    </p>
+                    <p style="margin: 10px 0;">
+                        <strong>Apache sur Fedora/RHEL :</strong><br>
+                        <code style="background: rgba(255,255,255,0.2); padding: 5px 10px; border-radius: 5px; display: inline-block; margin: 10px 0;">
+                            /var/www/html/
+                        </code>
+                    </p>
+                    <p style="margin: 10px 0 0 0;">
+                        <strong>Nginx :</strong><br>
+                        <code style="background: rgba(255,255,255,0.2); padding: 5px 10px; border-radius: 5px; display: inline-block; margin: 10px 0;">
+                            /usr/share/nginx/html/
+                        </code>
+                    </p>
+                </div>
+
+                <h4 style="color: #667eea; font-weight: 600; margin: 30px 0 20px 0;">
+                    <i class="bi bi-gear-fill"></i> Configuration du port 80
+                </h4>
+
+                <div class="alert-warning-premium alert-premium">
+                    <h5><i class="bi bi-exclamation-triangle-fill"></i> Important : Droits administrateur</h5>
+                    <p style="margin: 10px 0 0 0;">
+                        Le port 80 nécessite des droits administrateur. Assurez-vous que votre serveur web est bien démarré avec sudo.
+                        Si le port 80 est déjà utilisé par un autre service, vérifiez avec :
+                    </p>
+                    <div class="code-block">
+                        <code>sudo netstat -tulpn | grep :80</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 3: Ouvrir le Terminal -->
+        <div class="step-card" id="terminal">
+            <div class="step-header">
+                <div class="step-number">3</div>
+                <h2 class="step-title">
+                    <i class="bi bi-terminal"></i> Ouvrir le Terminal Linux
+                </h2>
+            </div>
+            <div class="step-content">
+                <h4 style="color: #667eea; font-weight: 600; margin-bottom: 20px;">
+                    <i class="bi bi-keyboard-fill"></i> Accéder au Terminal
+                </h4>
+                
+                <div class="alert-info-premium alert-premium">
+                    <h5><i class="bi bi-info-circle-fill"></i> Plusieurs méthodes pour ouvrir le terminal</h5>
+                    <ul style="margin: 15px 0 0 20px; line-height: 2;">
+                        <li><strong>Raccourci clavier :</strong> <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>T</kbd></li>
+                        <li><strong>Menu Applications :</strong> Cherchez "Terminal" ou "Console"</li>
+                        <li><strong>Recherche :</strong> Appuyez sur la touche <kbd>Super</kbd> (logo) et tapez "terminal"</li>
+                        <li><strong>Clic droit :</strong> Sur le bureau ou dans un dossier → "Ouvrir dans le terminal"</li>
+                    </ul>
+                </div>
+
+                <h4 style="color: #667eea; font-weight: 600; margin: 30px 0 20px 0;">
+                    <i class="bi bi-check2-square"></i> Vérifier que le terminal fonctionne
+                </h4>
+
+                <p style="margin-bottom: 15px;">
+                    Une fois le terminal ouvert, tapez cette commande de test :
+                </p>
+
+                <div class="code-block">
+                    <code>echo "Terminal prêt !"</code>
+                </div>
+
+                <div class="alert-success-premium alert-premium">
+                    <h5><i class="bi bi-check-circle-fill"></i> Résultat attendu</h5>
+                    <p style="margin: 10px 0 0 0;">
+                        Vous devriez voir s'afficher : <strong>Terminal prêt !</strong><br>
+                        Le terminal est maintenant prêt à recevoir la commande Serveo !
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 4: Exécuter la commande Serveo -->
+        <div class="step-card" id="commande">
+            <div class="step-header">
+                <div class="step-number">4</div>
+                <h2 class="step-title">
+                    <i class="bi bi-code-slash"></i> Exécuter la Commande Serveo
+                </h2>
+            </div>
+            <div class="step-content">
+                <h4 style="color: #667eea; font-weight: 600; margin-bottom: 20px;">
+                    <i class="bi bi-lightning-charge-fill"></i> La commande magique !
+                </h4>
+                
+                <p style="margin-bottom: 15px;">
+                    Dans votre terminal, copiez-collez cette commande exacte et appuyez sur <kbd>Entrée</kbd> :
+                </p>
+                
+                <div class="code-block">
+                    <code>ssh -R 80:localhost:80 serveo.net</code>
+                </div>
+
+                <div class="alert-info-premium alert-premium">
+                    <h5><i class="bi bi-info-circle-fill"></i> Explication de la commande</h5>
+                    <ul style="margin: 15px 0 0 20px; line-height: 2;">
+                        <li><code style="background: rgba(255,255,255,0.2); padding: 2px 8px; border-radius: 3px;">ssh</code> : Commande pour créer un tunnel SSH</li>
+                        <li><code style="background: rgba(255,255,255,0.2); padding: 2px 8px; border-radius: 3px;">-R 80:localhost:80</code> : Redirection du port 80 local vers le port 80 public</li>
+                        <li><code style="background: rgba(255,255,255,0.2); padding: 2px 8px; border-radius: 3px;">serveo.net</code> : Serveur Serveo qui hébergera le tunnel</li>
+                    </ul>
+                </div>
+
+                <h4 style="color: #667eea; font-weight: 600; margin: 30px 0 20px 0;">
+                    <i class="bi bi-shield-check"></i> Accepter la connexion SSH
+                </h4>
+
+                <div class="alert-warning-premium alert-premium">
+                    <h5><i class="bi bi-exclamation-triangle-fill"></i> Première connexion</h5>
+                    <p style="margin: 10px 0;">
+                        La première fois, vous verrez ce message :<br>
+                        <code style="background: rgba(255,255,255,0.2); padding: 5px 10px; border-radius: 5px; display: inline-block; margin: 10px 0;">
+                            The authenticity of host 'serveo.net' can't be established...<br>
+                            Are you sure you want to continue connecting (yes/no)?
+                        </code>
+                    </p>
+                    <p style="margin: 10px 0 0 0;">
+                        <strong>Tapez simplement :</strong> <code style="background: rgba(255,255,255,0.2); padding: 5px 10px; border-radius: 5px;">yes</code> puis appuyez sur <kbd>Entrée</kbd>
+                    </p>
+                </div>
+
+                <h4 style="color: #667eea; font-weight: 600; margin: 30px 0 20px 0;">
+                    <i class="bi bi-link-45deg"></i> Récupérer votre URL publique
+                </h4>
+
+                <div class="alert-success-premium alert-premium">
+                    <h5><i class="bi bi-check-circle-fill"></i> Tunnel créé avec succès !</h5>
+                    <p style="margin: 10px 0;">
+                        Après quelques secondes, vous verrez apparaître votre URL publique :<br>
+                        <code style="background: rgba(255,255,255,0.2); padding: 5px 10px; border-radius: 5px; display: inline-block; margin: 10px 0; font-size: 1rem;">
+                            Forwarding HTTP traffic from https://votre-url.serveo.net
+                        </code>
+                    </p>
+                    <p style="margin: 10px 0 0 0;">
+                        <strong>Copiez cette URL !</strong> C'est elle que vous partagerez avec d'autres personnes.
+                    </p>
+                </div>
+
+                <div class="alert-danger-premium alert-premium">
+                    <h5><i class="bi bi-exclamation-octagon-fill"></i> Attention</h5>
+                    <ul style="margin: 15px 0 0 20px; line-height: 2;">
+                        <li><strong>Ne fermez PAS le terminal</strong> tant que vous voulez que votre site reste accessible</li>
+                        <li>Le tunnel reste actif tant que le terminal est ouvert</li>
+                        <li>Si vous fermez le terminal, l'URL cessera de fonctionner</li>
+                        <li>Vous devrez relancer la commande pour obtenir une nouvelle URL</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 5: Partager le lien -->
+        <div class="step-card" id="partage">
+            <div class="step-header">
+                <div class="step-number">5</div>
+                <h2 class="step-title">
+                    <i class="bi bi-share"></i> Partager Votre Projet
+                </h2>
+            </div>
+            <div class="step-content">
+                <h4 style="color: #667eea; font-weight: 600; margin-bottom: 20px;">
+                    <i class="bi bi-globe"></i> Votre projet est maintenant accessible partout !
+                </h4>
+                
+                <div class="alert-success-premium alert-premium">
+                    <h5><i class="bi bi-trophy-fill"></i> Félicitations !</h5>
+                    <p style="margin: 10px 0 0 0;">
+                        Votre projet web tourne maintenant sur un serveur accessible depuis n'importe où dans le monde !<br>
+                        N'importe qui avec l'URL peut voir votre travail en temps réel.
+                    </p>
+                </div>
+
+                <h4 style="color: #667eea; font-weight: 600; margin: 30px 0 20px 0;">
+                    <i class="bi bi-people-fill"></i> Comment partager votre lien ?
+                </h4>
+
+                <div class="alert-info-premium alert-premium">
+                    <h5><i class="bi bi-info-circle-fill"></i> Méthodes de partage</h5>
+                    <ul style="margin: 15px 0 0 20px; line-height: 2;">
+                        <li><strong>Email :</strong> Envoyez l'URL par email à vos collègues ou clients</li>
+                        <li><strong>Chat :</strong> Partagez sur Slack, Discord, WhatsApp, etc.</li>
+                        <li><strong>Réseaux sociaux :</strong> Postez sur LinkedIn, Twitter, Facebook</li>
+                        <li><strong>QR Code :</strong> Générez un QR code pour un accès mobile rapide</li>
+                        <li><strong>Documentation :</strong> Intégrez dans vos documents de présentation</li>
+                    </ul>
+                </div>
+
+                <h4 style="color: #667eea; font-weight: 600; margin: 30px 0 20px 0;">
+                    <i class="bi bi-lightning-fill"></i> Conseils d'utilisation
+                </h4>
+
+                <div class="alert-warning-premium alert-premium">
+                    <h5><i class="bi bi-lightbulb-fill"></i> Bonnes pratiques</h5>
+                    <ul style="margin: 15px 0 0 20px; line-height: 2;">
+                        <li><strong>Testez l'URL</strong> vous-même avant de la partager (ouvrez-la dans un navigateur)</li>
+                        <li><strong>Vérifiez votre projet</strong> : assurez-vous que tout fonctionne correctement</li>
+                        <li><strong>Gardez le terminal ouvert</strong> pendant toute la durée de la démonstration</li>
+                        <li><strong>Préparez un plan B</strong> : ayez des captures d'écran au cas où</li>
+                        <li><strong>Surveillez la connexion</strong> : gardez un œil sur la stabilité de votre connexion Internet</li>
+                    </ul>
+                </div>
+
+                <h4 style="color: #667eea; font-weight: 600; margin: 30px 0 20px 0;">
+                    <i class="bi bi-shield-lock-fill"></i> Sécurité et limites
+                </h4>
+
+                <div class="alert-danger-premium alert-premium">
+                    <h5><i class="bi bi-shield-exclamation"></i> Points importants</h5>
+                    <ul style="margin: 15px 0 0 20px; line-height: 2;">
+                        <li><strong>URL temporaire :</strong> L'URL change à chaque nouvelle connexion</li>
+                        <li><strong>Accès public :</strong> Toute personne avec le lien peut accéder à votre site</li>
+                        <li><strong>Pas pour la production :</strong> Serveo est parfait pour démos et tests, pas pour héberger un site en prod</li>
+                        <li><strong>Données sensibles :</strong> Ne partagez pas de données confidentielles via Serveo</li>
+                        <li><strong>Performance :</strong> Dépend de votre connexion Internet locale</li>
+                    </ul>
+                </div>
+
+                <h4 style="color: #667eea; font-weight: 600; margin: 30px 0 20px 0;">
+                    <i class="bi bi-arrow-repeat"></i> Pour arrêter le partage
+                </h4>
+
+                <p style="margin-bottom: 15px;">
+                    Pour arrêter le tunnel et rendre votre projet à nouveau privé :
+                </p>
+
+                <div class="code-block">
+                    <code># Dans le terminal où tourne Serveo, appuyez sur :<br>
+Ctrl + C<br>
+<br>
+# Ou fermez simplement le terminal</code>
+                </div>
+
+                <div class="alert-info-premium alert-premium">
+                    <h5><i class="bi bi-info-circle-fill"></i> Redémarrer le partage</h5>
+                    <p style="margin: 10px 0 0 0;">
+                        Pour repartager votre projet, relancez simplement la commande SSH dans le terminal.<br>
+                        Attention : vous obtiendrez une nouvelle URL différente de la précédente !
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Checklist Interactive -->
+        <div class="checklist-container" id="checklistContainer">
+            <h3 class="text-center mb-4" style="color: #667eea; font-weight: 700;">
+                <i class="bi bi-list-check"></i> Checklist de Validation
+            </h3>
+            
+            <div class="progress-premium">
+                <div class="progress-bar-premium" id="mainProgress" style="width: 0%;">0%</div>
+            </div>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox" onclick="event.stopPropagation();">
+                <span><strong>SSH installé :</strong> J'ai vérifié que SSH est installé sur mon système</span>
+            </div>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox" onclick="event.stopPropagation();">
+                <span><strong>Serveur démarré :</strong> Apache/Nginx tourne et répond sur http://localhost</span>
+            </div>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox" onclick="event.stopPropagation();">
+                <span><strong>Port 80 libre :</strong> Aucun conflit de port, le port 80 est bien utilisé par mon serveur</span>
+            </div>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox" onclick="event.stopPropagation();">
+                <span><strong>Projet accessible :</strong> Mon projet s'affiche correctement en local</span>
+            </div>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox" onclick="event.stopPropagation();">
+                <span><strong>Terminal ouvert :</strong> Le terminal Linux est prêt à recevoir des commandes</span>
+            </div>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox" onclick="event.stopPropagation();">
+                <span><strong>Commande exécutée :</strong> J'ai lancé la commande SSH et accepté la connexion</span>
+            </div>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox" onclick="event.stopPropagation();">
+                <span><strong>URL récupérée :</strong> J'ai copié l'URL publique fournie par Serveo</span>
+            </div>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox" onclick="event.stopPropagation();">
+                <span><strong>Test réussi :</strong> J'ai testé l'URL dans un navigateur et tout fonctionne</span>
+            </div>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox" onclick="event.stopPropagation();">
+                <span><strong>Lien partagé :</strong> J'ai partagé l'URL avec les personnes concernées</span>
+            </div>
+
+            <div class="text-center mt-4">
+                <button class="btn-premium" onclick="showSuccessMessage()">
+                    <i class="bi bi-check-circle"></i> Valider ma configuration
+                </button>
+            </div>
+        </div>
+
+        <!-- Section Dépannage -->
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number"><i class="bi bi-tools"></i></div>
+                <h2 class="step-title">Dépannage & Problèmes Courants</h2>
+            </div>
+            <div class="step-content">
+                <h4 style="color: #667eea; font-weight: 600; margin-bottom: 20px;">
+                    <i class="bi bi-question-circle-fill"></i> Solutions aux problèmes fréquents
+                </h4>
+
+                <div class="alert-warning-premium alert-premium">
+                    <h5><i class="bi bi-exclamation-triangle-fill"></i> "Connection refused" ou "Permission denied"</h5>
+                    <p style="margin: 10px 0;"><strong>Causes possibles :</strong></p>
+                    <ul style="margin: 5px 0 10px 20px; line-height: 2;">
+                        <li>Le serveur web n'est pas démarré</li>
+                        <li>Le port 80 nécessite des droits root</li>
+                        <li>Un firewall bloque la connexion</li>
+                    </ul>
+                    <p style="margin: 10px 0;"><strong>Solutions :</strong></p>
+                    <div class="code-block">
+                        <code># Vérifier le statut du serveur<br>
+sudo systemctl status apache2<br>
+<br>
+# Redémarrer le serveur<br>
+sudo systemctl restart apache2<br>
+<br>
+# Vérifier le firewall<br>
+sudo ufw status<br>
+sudo ufw allow 80/tcp</code>
+                    </div>
+                </div>
+
+                <div class="alert-warning-premium alert-premium">
+                    <h5><i class="bi bi-exclamation-triangle-fill"></i> "Port 80 already in use"</h5>
+                    <p style="margin: 10px 0;"><strong>Solution :</strong> Un autre service utilise déjà le port 80</p>
+                    <div class="code-block">
+                        <code># Identifier le processus qui utilise le port 80<br>
+sudo lsof -i :80<br>
+<br>
+# Ou avec netstat<br>
+sudo netstat -tulpn | grep :80<br>
+<br>
+# Arrêter le processus si nécessaire<br>
+sudo systemctl stop nom_du_service</code>
+                    </div>
+                </div>
+
+                <div class="alert-warning-premium alert-premium">
+                    <h5><i class="bi bi-exclamation-triangle-fill"></i> "No route to host" ou déconnexions fréquentes</h5>
+                    <p style="margin: 10px 0;"><strong>Solutions :</strong></p>
+                    <ul style="margin: 5px 0 0 20px; line-height: 2;">
+                        <li>Vérifiez votre connexion Internet</li>
+                        <li>Redémarrez votre routeur</li>
+                        <li>Essayez un autre serveur DNS</li>
+                        <li>Désactivez temporairement votre VPN si vous en utilisez un</li>
+                    </ul>
+                </div>
+
+                <div class="alert-info-premium alert-premium">
+                    <h5><i class="bi bi-lightbulb-fill"></i> Astuce : Garder la connexion active</h5>
+                    <p style="margin: 10px 0;">Pour éviter les déconnexions automatiques :</p>
+                    <div class="code-block">
+                        <code>ssh -o ServerAliveInterval=60 -R 80:localhost:80 serveo.net</code>
+                    </div>
+                    <p style="margin: 10px 0 0 0;">Cette option envoie un signal toutes les 60 secondes pour maintenir la connexion active.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section Astuces Avancées -->
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number"><i class="bi bi-star-fill"></i></div>
+                <h2 class="step-title">Astuces Avancées</h2>
+            </div>
+            <div class="step-content">
+                <h4 style="color: #667eea; font-weight: 600; margin-bottom: 20px;">
+                    <i class="bi bi-magic"></i> Améliorez votre expérience Serveo
+                </h4>
+
+                <div class="alert-info-premium alert-premium">
+                    <h5><i class="bi bi-lightning-charge-fill"></i> Utiliser un sous-domaine personnalisé</h5>
+                    <p style="margin: 10px 0;">Au lieu d'une URL aléatoire, choisissez votre propre sous-domaine :</p>
+                    <div class="code-block">
+                        <code>ssh -R monprojet:80:localhost:80 serveo.net</code>
+                    </div>
+                    <p style="margin: 10px 0 0 0;">Votre URL sera : <strong>https://monprojet.serveo.net</strong></p>
+                </div>
+
+                <div class="alert-info-premium alert-premium">
+                    <h5><i class="bi bi-diagram-3-fill"></i> Partager plusieurs projets simultanément</h5>
+                    <p style="margin: 10px 0;">Vous pouvez ouvrir plusieurs tunnels en même temps :</p>
+                    <div class="code-block">
+                        <code># Terminal 1 - Projet 1 sur port 80<br>
+ssh -R projet1:80:localhost:80 serveo.net<br>
+<br>
+# Terminal 2 - Projet 2 sur port 8080<br>
+ssh -R projet2:80:localhost:8080 serveo.net</code>
+                    </div>
+                </div>
+
+                <div class="alert-success-premium alert-premium">
+                    <h5><i class="bi bi-rocket-takeoff-fill"></i> Mode automatique au démarrage</h5>
+                    <p style="margin: 10px 0;">Créez un script pour lancer automatiquement le tunnel :</p>
+                    <div class="code-block">
+                        <code>#!/bin/bash<br>
+# Sauvegarder dans ~/start-serveo.sh<br>
+<br>
+echo "Démarrage du serveur web..."<br>
+sudo systemctl start apache2<br>
+<br>
+echo "Création du tunnel Serveo..."<br>
+ssh -o ServerAliveInterval=60 -R monprojet:80:localhost:80 serveo.net<br>
+<br>
+# Rendre le script exécutable :<br>
+# chmod +x ~/start-serveo.sh</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer-section">
+            <p>
+                <i class="bi bi-heart-fill" style="color: #e74c3c;"></i> 
+                Créé avec passion par <strong>Jean-Claude Lugo, formateur chez MODE 83, Draguignan</strong> - Centre de formation du numérique et des inovations
+            </p>
+            <p style="margin-top: 10px; font-size: 0.9rem; color: #764ba2;">
+                <i class="bi bi-ubuntu"></i> Version Linux | Port 80 | Serveo
+            </p>
+        </div>
+
+    </div>
+
+    <!-- Bootstrap 5.3.0 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Fonction pour afficher les toasts
+        function showToast(title, message, type = 'primary') {
+            const toastContainer = document.getElementById('toastContainer');
+            const toastId = 'toast-' + Date.now();
+            const bgColor = type === 'success' ? 'bg-success' : type === 'danger' ? 'bg-danger' : 'bg-primary';
+            
+            const toastHTML = `
+                <div id="${toastId}" class="toast align-items-center text-white ${bgColor} border-0" role="alert" aria-live="assertive" aria-atomic="true">
+                    <div class="d-flex">
+                        <div class="toast-body">
+                            <strong>${title}</strong><br>${message}
+                        </div>
+                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                    </div>
+                </div>
+            `;
+            
+            toastContainer.insertAdjacentHTML('beforeend', toastHTML);
+            const toastElement = document.getElementById(toastId);
+            const toast = new bootstrap.Toast(toastElement, { delay: 3000 });
+            toast.show();
+            
+            toastElement.addEventListener('hidden.bs.toast', () => {
+                toastElement.remove();
+            });
+        }
+        
+        // Fonction pour toggle la checklist
+        function toggleCheck(element) {
+            const checkbox = element.querySelector('input[type="checkbox"]');
+            checkbox.checked = !checkbox.checked;
+            
+            if (checkbox.checked) {
+                element.classList.add('checked');
+            } else {
+                element.classList.remove('checked');
+            }
+            
+            updateProgress();
+        }
+        
+        // Fonction pour mettre à jour la barre de progression
+        function updateProgress() {
+            const checkboxes = document.querySelectorAll('#checklistContainer input[type="checkbox"]');
+            const total = checkboxes.length;
+            const checked = document.querySelectorAll('#checklistContainer input[type="checkbox"]:checked').length;
+            const percentage = Math.round((checked / total) * 100);
+            
+            const progressBar = document.getElementById('mainProgress');
+            progressBar.style.width = percentage + '%';
+            progressBar.textContent = percentage + '%';
+            
+            if (percentage === 100) {
+                showToast('Félicitations ! 🎉', 'Vous avez complété toutes les étapes !', 'success');
+            }
+        }
+        
+        // Fonction pour afficher le message de succès
+        function showSuccessMessage() {
+            const checkboxes = document.querySelectorAll('#checklistContainer input[type="checkbox"]');
+            const allChecked = Array.from(checkboxes).every(cb => cb.checked);
+            
+            if (!allChecked) {
+                showToast('Attention', 'Veuillez vérifier tous les points de la checklist avant de continuer.', 'danger');
+                return;
+            }
+            
+            showToast('Excellent ! 🚀', 'Tout est prêt ! Vous pouvez maintenant partager votre URL.', 'success');
+        }
+        
+        // Smooth scroll pour la navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Highlight de la navigation active au scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('.step-card[id]');
+            const navLinks = document.querySelectorAll('.navigation-pills .nav-link');
+            
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+        
+        // Animation d'entrée au chargement
+        document.addEventListener('DOMContentLoaded', () => {
+            showToast('Bienvenue ! 👋', 'Suivez les étapes une par une pour partager votre projet Linux.', 'success');
+        });
+        
+        // Initialiser les tooltips Bootstrap
+        const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+
+
+        // ============================================
+// BOUTON RETOUR HAUT DE PAGE - EFFET ASCENSEUR
+// ============================================
+
+const elevatorBtn = document.getElementById('elevatorBtn');
+const scrollProgress = document.getElementById('scrollProgress');
+
+// Afficher/masquer le bouton selon le scroll
+window.addEventListener('scroll', () => {
+    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const scrollPercentage = Math.round((scrollTop / scrollHeight) * 100);
+    
+    // Afficher le bouton après 300px de scroll
+    if (scrollTop > 300) {
+        elevatorBtn.classList.add('show');
+    } else {
+        elevatorBtn.classList.remove('show');
+    }
+    
+    // Mettre à jour le pourcentage de progression
+    scrollProgress.textContent = scrollPercentage + '%';
+    
+    // Changer la couleur du badge selon la progression
+    if (scrollPercentage < 30) {
+        scrollProgress.style.background = 'linear-gradient(135deg, #50c878 0%, #45b369 100%)';
+    } else if (scrollPercentage < 70) {
+        scrollProgress.style.background = 'linear-gradient(135deg, #f39c12 0%, #f2c94c 100%)';
+    } else {
+        scrollProgress.style.background = 'linear-gradient(135deg, #e74c3c 0%, #f45c43 100%)';
+    }
+});
+
+// Fonction de scroll vers le haut avec effet ascenseur
+function scrollToTop() {
+    // Effet sonore visuel (cloche d'ascenseur)
+    elevatorBtn.classList.add('ding');
+    setTimeout(() => {
+        elevatorBtn.classList.remove('ding');
+    }, 300);
+    
+    // Animation de montée de l'ascenseur
+    elevatorBtn.classList.add('rising');
+    
+    // Scroll fluide vers le haut
+    const scrollDuration = 1000;
+    const scrollStep = -window.scrollY / (scrollDuration / 15);
+    
+    const scrollInterval = setInterval(() => {
+        if (window.scrollY !== 0) {
+            window.scrollBy(0, scrollStep);
+        } else {
+            clearInterval(scrollInterval);
+            // Retirer l'animation de montée
+            setTimeout(() => {
+                elevatorBtn.classList.remove('rising');
+            }, 1000);
+        }
+    }, 15);
+    
+    // Toast de confirmation
+    showToast('Ascenseur !', 'Retour au sommet en cours...', 'success');
+}
+
+// Alternative avec scroll smooth natif (plus performant)
+function scrollToTopSmooth() {
+    elevatorBtn.classList.add('ding');
+    setTimeout(() => {
+        elevatorBtn.classList.remove('ding');
+    }, 300);
+    
+    elevatorBtn.classList.add('rising');
+    
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+    
+    setTimeout(() => {
+        elevatorBtn.classList.remove('rising');
+    }, 1000);
+    
+    showToast('Ascenseur ! ', 'Retour au sommet !', 'success');
+}
+
+// Effet de parallaxe sur le bouton (optionnel)
+window.addEventListener('scroll', () => {
+    const scrolled = window.pageYOffset;
+    if (elevatorBtn.classList.contains('show')) {
+        elevatorBtn.style.transform = `translateY(${scrolled * 0.05}px)`;
+    }
+});
+    </script>
+</body>
+</html>
